@@ -1,0 +1,387 @@
+[
+{
+"id": "b01",
+"tipo": "receita",
+"titulo": "Termux: instalar o básico",
+"tags": "termux pkg python git node",
+"texto": "pkg update && pkg upgrade -y\npkg install python git nodejs -y\npython --version && git --version && node --version"
+},
+{
+"id": "b02",
+"tipo": "receita",
+"titulo": "Termux: acessar o armazenamento do celular",
+"tags": "termux storage",
+"texto": "termux-setup-storage\n# cria ~/storage/shared (Downloads, DCIM...). O Jarvis grava os backups em ~/storage/shared/JarvisBackup"
+},
+{
+"id": "b03",
+"tipo": "receita",
+"titulo": "Termux: impedir que o Android durma",
+"tags": "termux wake",
+"texto": "termux-wake-lock\n# libere o Termux da economia de bateria: Configurações > Apps > Termux > Bateria > Sem restrições"
+},
+{
+"id": "b04",
+"tipo": "receita",
+"titulo": "Termux:API (sensores, falar, vibrar)",
+"tags": "termux api sensores",
+"texto": "# 1) instale o app Termux:API pela mesma loja do Termux (F-Droid)\n# 2) no Termux:\npkg install termux-api -y\ntermux-battery-status\ntermux-tts-speak 'Olá, senhor'"
+},
+{
+"id": "b05",
+"tipo": "receita",
+"titulo": "Termux: rodar o Jarvis",
+"tags": "termux jarvis",
+"texto": "cd ~/jarvis && ./start.sh\n# depois abra http://127.0.0.1:8765 no navegador ou no app Jarvis"
+},
+{
+"id": "b06",
+"tipo": "receita",
+"titulo": "Termux: sessão que não fecha (tmux)",
+"tags": "termux tmux",
+"texto": "pkg install tmux -y\ntmux new -s jarvis './start.sh'\n# sair sem parar: Ctrl+B depois D\n# voltar: tmux attach -t jarvis"
+},
+{
+"id": "b07",
+"tipo": "receita",
+"titulo": "Termux: iniciar sozinho ao ligar o celular",
+"tags": "termux boot",
+"texto": "# instale o app Termux:Boot e abra uma vez\nmkdir -p ~/.termux/boot\nprintf '#!/data/data/com.termux/files/usr/bin/sh\\ntermux-wake-lock\\ncd ~/jarvis && ./start.sh\\n' > ~/.termux/boot/jarvis\nchmod +x ~/.termux/boot/jarvis"
+},
+{
+"id": "b08",
+"tipo": "receita",
+"titulo": "Termux: ver o IP do celular",
+"tags": "termux rede ip",
+"texto": "ip -4 addr show wlan0 | grep inet\n# o Jarvis só escuta em 127.0.0.1 de propósito (segurança)"
+},
+{
+"id": "b09",
+"tipo": "receita",
+"titulo": "Termux: acesso por SSH",
+"tags": "termux ssh",
+"texto": "pkg install openssh -y\npasswd\nsshd\nwhoami   # usuário\n# do PC: ssh -p 8022 USUARIO@IP_DO_CELULAR"
+},
+{
+"id": "b10",
+"tipo": "receita",
+"titulo": "Termux: notificação",
+"tags": "termux notificacao",
+"texto": "termux-notification --title 'Jarvis' --content 'Backup concluído' --vibrate 200"
+},
+{
+"id": "b11",
+"tipo": "receita",
+"titulo": "Termux: foto pela câmera",
+"tags": "termux camera",
+"texto": "termux-camera-photo -c 0 ~/foto.jpg"
+},
+{
+"id": "b12",
+"tipo": "receita",
+"titulo": "Termux: localização",
+"tags": "termux gps localizacao",
+"texto": "termux-location -p network -r last"
+},
+{
+"id": "b13",
+"tipo": "receita",
+"titulo": "Termux: lanterna e vibração",
+"tags": "termux lanterna",
+"texto": "termux-torch on\ntermux-torch off\ntermux-vibrate -d 300"
+},
+{
+"id": "b14",
+"tipo": "snippet",
+"titulo": "Python: ler e gravar arquivo",
+"tags": "python arquivo",
+"texto": "from pathlib import Path\np = Path('dados.txt')\np.write_text('olá\\n', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))"
+},
+{
+"id": "b15",
+"tipo": "snippet",
+"titulo": "Python: JSON carregar e salvar",
+"tags": "python json",
+"texto": "import json\nfrom pathlib import Path\ndef ler(p, padrao=None):\n    try: return json.loads(Path(p).read_text(encoding='utf-8'))\n    except (OSError, ValueError): return padrao\ndef gravar(p, obj):\n    Path(p).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding='utf-8')"
+},
+{
+"id": "b16",
+"tipo": "snippet",
+"titulo": "Python: pedido HTTP sem instalar nada",
+"tags": "python http urllib",
+"texto": "import json, urllib.request\nreq = urllib.request.Request('https://api.exemplo.com/x', headers={'User-Agent': 'jarvis'})\nwith urllib.request.urlopen(req, timeout=15) as r:\n    dados = json.load(r)\nprint(dados)"
+},
+{
+"id": "b17",
+"tipo": "snippet",
+"titulo": "Python: argumentos de linha de comando",
+"tags": "python argparse",
+"texto": "import argparse\nap = argparse.ArgumentParser()\nap.add_argument('nome')\nap.add_argument('--vezes', type=int, default=1)\na = ap.parse_args()\nfor _ in range(a.vezes): print('Olá,', a.nome)"
+},
+{
+"id": "b18",
+"tipo": "snippet",
+"titulo": "Python: dataclass",
+"tags": "python classe",
+"texto": "from dataclasses import dataclass, field\n@dataclass\nclass Tarefa:\n    texto: str\n    feita: bool = False\n    tags: list = field(default_factory=list)"
+},
+{
+"id": "b19",
+"tipo": "snippet",
+"titulo": "Python: ambiente virtual",
+"tags": "python venv",
+"texto": "python -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt"
+},
+{
+"id": "b20",
+"tipo": "snippet",
+"titulo": "Python: servidor de arquivos rápido",
+"tags": "python servidor",
+"texto": "python -m http.server 8000 --bind 127.0.0.1"
+},
+{
+"id": "b21",
+"tipo": "snippet",
+"titulo": "Python: log com erro tratado",
+"tags": "python log erro",
+"texto": "import logging\nlogging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    logging.exception('falhou')"
+},
+{
+"id": "b22",
+"tipo": "snippet",
+"titulo": "Python: testes com unittest",
+"tags": "python teste",
+"texto": "import unittest\nclass T(unittest.TestCase):\n    def test_soma(self):\n        self.assertEqual(1 + 1, 2)\nif __name__ == '__main__':\n    unittest.main()"
+},
+{
+"id": "b23",
+"tipo": "snippet",
+"titulo": "JS: fetch com async/await e erro",
+"tags": "js fetch",
+"texto": "async function pegar(url){\n  const r = await fetch(url, {cache:'no-store'});\n  if(!r.ok) throw new Error('HTTP ' + r.status);\n  return r.json();\n}"
+},
+{
+"id": "b24",
+"tipo": "snippet",
+"titulo": "JS: debounce",
+"tags": "js debounce",
+"texto": "const debounce = (f, ms=250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms) } };"
+},
+{
+"id": "b25",
+"tipo": "snippet",
+"titulo": "JS: laço de animação com requestAnimationFrame",
+"tags": "js canvas animacao",
+"texto": "const cv = document.querySelector('canvas'), x = cv.getContext('2d');\nlet ult = 0;\nfunction laco(t){\n  requestAnimationFrame(laco);\n  const dt = Math.min(.1, (t - ult) / 1000); ult = t;\n  x.clearRect(0, 0, cv.width, cv.height);\n  // desenhe aqui usando dt\n}\nrequestAnimationFrame(laco);"
+},
+{
+"id": "b26",
+"tipo": "snippet",
+"titulo": "JS: localStorage seguro",
+"tags": "js storage",
+"texto": "const mem = {\n  ler(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch(e){ return d } },\n  grava(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} }\n};"
+},
+{
+"id": "b27",
+"tipo": "snippet",
+"titulo": "JS: ler resposta em streaming (SSE) com fetch",
+"tags": "js sse stream",
+"texto": "const r = await fetch('/api/chat', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({messages})});\nconst rd = r.body.getReader(), dec = new TextDecoder();\nlet buf = '';\nfor(;;){ const {done, value} = await rd.read(); if(done) break; buf += dec.decode(value, {stream:true}); /* separe por \\n\\n e trate cada evento */ }"
+},
+{
+"id": "b28",
+"tipo": "snippet",
+"titulo": "JS: rotação 3D simples de um ponto",
+"tags": "js 3d matematica",
+"texto": "function gira([x,y,z], ay, ax){\n  const x1 = x*Math.cos(ay) + z*Math.sin(ay), z1 = -x*Math.sin(ay) + z*Math.cos(ay);\n  const y2 = y*Math.cos(ax) - z1*Math.sin(ax), z2 = y*Math.sin(ax) + z1*Math.cos(ax);\n  const f = 3.2 / (3.2 - z2);   // perspectiva\n  return [x1*f, y2*f, z2];\n}"
+},
+{
+"id": "b29",
+"tipo": "snippet",
+"titulo": "Bash: procurar texto em arquivos",
+"tags": "bash grep find",
+"texto": "grep -rn --include='*.py' 'palavra' .\nfind . -name '*.js' -mtime -1"
+},
+{
+"id": "b30",
+"tipo": "snippet",
+"titulo": "Bash: backup rápido em zip",
+"tags": "bash zip backup",
+"texto": "zip -r ~/storage/shared/jarvis-$(date +%Y%m%d).zip dados projetos -x '*.tmp'"
+},
+{
+"id": "b31",
+"tipo": "snippet",
+"titulo": "Bash: laço que reinicia se cair",
+"tags": "bash loop",
+"texto": "while true; do python3 server.py; c=$?; [ $c -eq 75 ] || break; echo reiniciando...; sleep 1; done"
+},
+{
+"id": "b32",
+"tipo": "snippet",
+"titulo": "Bash: tarefa a cada N minutos",
+"tags": "bash agendar",
+"texto": "while true; do ./tarefa.sh; sleep 600; done"
+},
+{
+"id": "b33",
+"tipo": "receita",
+"titulo": "Git: primeiro commit e envio",
+"tags": "git push",
+"texto": "git init\ngit add .\ngit commit -m 'primeira versão'\ngit branch -M main\ngit remote add origin https://github.com/USUARIO/REPO.git\ngit push -u origin main\n# a senha do push é um token pessoal (Settings > Developer settings). Nunca cole o token em arquivos do projeto."
+},
+{
+"id": "b34",
+"tipo": "receita",
+"titulo": "Git: desfazer o último commit (mantendo o código)",
+"tags": "git desfazer",
+"texto": "git reset --soft HEAD~1"
+},
+{
+"id": "b35",
+"tipo": "snippet",
+"titulo": "Git: .gitignore recomendado para o Jarvis",
+"tags": "git ignore",
+"texto": "dados/\n.env\nbackups/\nprojetos/\n__pycache__/\nnode_modules/\nponte/node_modules/"
+},
+{
+"id": "b36",
+"tipo": "receita",
+"titulo": "Git: puxar atualizações",
+"tags": "git pull",
+"texto": "git pull --ff-only"
+},
+{
+"id": "b37",
+"tipo": "receita",
+"titulo": "Git: ver o que mudou",
+"tags": "git diff",
+"texto": "git status -s\ngit diff --stat\ngit log --oneline -10"
+},
+{
+"id": "b38",
+"tipo": "prompt",
+"titulo": "Prompt: revisar código",
+"tags": "prompt revisar codigo",
+"texto": "Revise o código abaixo como um engenheiro sênior. Liste, por ordem de gravidade: bugs, riscos de segurança, problemas de desempenho e melhorias de legibilidade. Para cada item mostre o trecho e a correção mínima. Não reescreva o que já está bom.\n\n```\nCOLE O CÓDIGO\n```"
+},
+{
+"id": "b39",
+"tipo": "prompt",
+"titulo": "Prompt: explicar um erro",
+"tags": "prompt erro debug",
+"texto": "Estou rodando [comando/ambiente] e recebo o erro abaixo. Explique a causa provável em 2 frases, depois dê os passos para corrigir, do mais provável para o menos provável. Se faltar informação, diga qual comando eu devo rodar para obtê-la.\n\n```\nCOLE O ERRO\n```"
+},
+{
+"id": "b40",
+"tipo": "prompt",
+"titulo": "Prompt: escrever testes",
+"tags": "prompt testes",
+"texto": "Escreva testes automatizados (unittest) para a função abaixo. Cubra o caso normal, casos de borda e entradas inválidas. Cada teste deve ter um nome que diga o que verifica.\n\n```\nCOLE A FUNÇÃO\n```"
+},
+{
+"id": "b41",
+"tipo": "prompt",
+"titulo": "Prompt: refatorar sem mudar o comportamento",
+"tags": "prompt refatorar",
+"texto": "Refatore o código para ficar mais simples e legível sem alterar o comportamento. Mantenha a mesma interface pública. Explique em até 5 tópicos o que mudou.\n\n```\nCOLE O CÓDIGO\n```"
+},
+{
+"id": "b42",
+"tipo": "prompt",
+"titulo": "Prompt: resumir um texto",
+"tags": "prompt resumo",
+"texto": "Resuma o texto em 5 tópicos curtos, depois em uma frase. Destaque números, datas e decisões. Não invente nada que não esteja no texto.\n\nTEXTO:"
+},
+{
+"id": "b43",
+"tipo": "prompt",
+"titulo": "Prompt: plano de projeto",
+"tags": "prompt plano projeto",
+"texto": "Quero construir: [DESCRIÇÃO]. Monte um plano em etapas pequenas, cada uma entregando algo que funciona. Para cada etapa: objetivo, arquivos envolvidos, como testar. Aponte os 3 maiores riscos."
+},
+{
+"id": "b44",
+"tipo": "prompt",
+"titulo": "Prompt: criar um holograma na FORJA",
+"tags": "prompt holograma forja",
+"texto": "Um [OBJETO], visto de frente, com [3 a 6 PARTES NOMEADAS] (ex.: cabeça, corpo, asas), detalhes como [olhos, janelas, rodas], simétrico, partes que se afastam ao explodir."
+},
+{
+"id": "b45",
+"tipo": "prompt",
+"titulo": "Prompt: melhorar um prompt",
+"tags": "prompt melhorar",
+"texto": "Reescreva o prompt abaixo para ser mais claro e específico: defina o papel, o contexto, o formato de saída e os critérios de qualidade. Devolva só a versão melhorada.\n\nPROMPT:"
+},
+{
+"id": "b46",
+"tipo": "snippet",
+"titulo": "CSS: brilho holográfico",
+"tags": "css glow neon",
+"texto": "text-shadow: 0 0 6px #FF9A2E;\nbox-shadow: 0 0 8px rgba(255,154,46,.35) inset;\nborder: 1px solid rgba(255,154,46,.5);\nbackground: rgba(255,154,46,.05);"
+},
+{
+"id": "b47",
+"tipo": "snippet",
+"titulo": "CSS: grade responsiva",
+"tags": "css grid",
+"texto": "display: grid;\ngrid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\ngap: 8px;"
+},
+{
+"id": "b48",
+"tipo": "snippet",
+"titulo": "CSS: variáveis de tema",
+"tags": "css variaveis tema",
+"texto": "@media (prefers-color-scheme: dark) { :root { --bg:#040302; --fg:#FFF6E2 } }\n:root { --bg:#fff; --fg:#111 }\nbody { background: var(--bg); color: var(--fg) }"
+},
+{
+"id": "b49",
+"tipo": "snippet",
+"titulo": "SQL: junção simples",
+"tags": "sql join",
+"texto": "SELECT p.nome, COUNT(t.id) AS tarefas\nFROM projetos p\nLEFT JOIN tarefas t ON t.projeto_id = p.id\nGROUP BY p.id\nORDER BY tarefas DESC;"
+},
+{
+"id": "b50",
+"tipo": "snippet",
+"titulo": "SQL: tabela com índice (SQLite)",
+"tags": "sql sqlite",
+"texto": "CREATE TABLE notas (id INTEGER PRIMARY KEY, texto TEXT NOT NULL, criada TEXT DEFAULT CURRENT_TIMESTAMP);\nCREATE INDEX idx_notas_criada ON notas(criada);"
+},
+{
+"id": "b51",
+"tipo": "receita",
+"titulo": "Android: instalar o APK gerado no GitHub",
+"tags": "android apk github",
+"texto": "# no seu repositório: Actions > Construir APK > Run workflow\n# baixe o artefato jarvis-debug-apk, extraia e instale o app-debug.apk\n# se o Android reclamar: permita 'instalar apps desconhecidos' para o navegador/gerenciador"
+},
+{
+"id": "b52",
+"tipo": "receita",
+"titulo": "Android: ver erros do app (adb)",
+"tags": "android adb logcat",
+"texto": "adb logcat -s chromium Jarvis *:E"
+},
+{
+"id": "b53",
+"tipo": "snippet",
+"titulo": "Holograma: exemplo mínimo (JSON da FORJA)",
+"tags": "holo forja json",
+"texto": "{\"nome\":\"meu-holo\",\"titulo\":\"MEU HOLO\",\"partes\":[\n {\"nome\":\"corpo\",\"cor\":0,\"dir\":[0,1,0],\"prims\":[{\"t\":\"esfera\",\"c\":[0,0,0],\"r\":[.4,.4,.4],\"n\":200}]},\n {\"nome\":\"anel\",\"cor\":1,\"dir\":[0,-1,0],\"prims\":[{\"t\":\"anel\",\"c\":[0,0,0],\"r\":.7,\"pl\":\"xz\",\"n\":60}]}\n]}"
+},
+{
+"id": "b54",
+"tipo": "nota",
+"titulo": "Segurança: sua chave da Groq",
+"tags": "seguranca chave groq",
+"texto": "A chave fica só no arquivo .env do servidor (permissão 600) e nunca vai para o navegador. Troque-a em SISTEMA > CHAVES. Se ela aparecer em conversa, print ou repositório, revogue em console.groq.com e crie outra."
+},
+{
+"id": "b55",
+"tipo": "nota",
+"titulo": "Segurança: senha do Jarvis",
+"tags": "seguranca senha",
+"texto": "A senha vale para o HUD inteiro. Esqueceu? No Termux apague dados/auth.json e defina outra. O backup nunca leva a senha, as chaves nem a sessão do WhatsApp."
+}
+]

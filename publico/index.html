@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#040302">
+<meta name="screen-orientation" content="landscape">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg">
+<title>J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="css/jarvis.css">
+</head>
+<body data-estado="ocioso">
+<div id="app">
+  <header id="topo">
+    <b class="marca">J.A.R.V.I.S.</b>
+    <span id="est"><i class="pt"></i><span id="estTxt">OCIOSO</span></span>
+    <span id="tok" class="dim">TOK 0</span>
+    <span class="esp"></span>
+    <span id="rel" class="dim">--:--</span>
+    <button class="bt mini" id="bAz" aria-label="Abrir Azariel">AZARIEL</button>
+    <button class="bt mini" id="bVoz" aria-pressed="false" aria-label="Voz">VOZ</button>
+    <button class="bt mini" id="bTec" aria-pressed="false" aria-label="Teclado holográfico">TEC</button>
+    <button class="bt mini" id="bTela" aria-pressed="false" aria-label="Tela cheia">TELA</button>
+    <button class="bt mini" id="bTrava" aria-label="Travar">TRAVAR</button>
+    <button class="bt mini" id="bDiag" aria-label="Diagnóstico do sistema">DIAG</button>
+  </header>
+  <nav id="rail" aria-label="Seções"></nav>
+  <main id="main">
+    <section class="sec" id="s-inicio"></section>
+    <section class="sec" id="s-holo"></section>
+    <section class="sec" id="s-forja"></section>
+    <section class="sec" id="s-chat"></section>
+    <section class="sec" id="s-codigo"></section>
+    <section class="sec" id="s-biblioteca"></section>
+    <section class="sec" id="s-sensores"></section>
+    <section class="sec" id="s-wpp"></section>
+    <section class="sec" id="s-ferr"></section>
+    <section class="sec" id="s-cerebro"></section>
+    <section class="sec" id="s-sistema"></section>
+    <section class="sec" id="s-mc"></section>
+    <section class="sec" id="s-ferrx"></section>
+    <section class="sec" id="s-claude"></section>
+    <section class="sec" id="s-video"></section>
+    <section class="sec" id="s-camera"></section>
+    <section class="sec" id="s-conexao"></section>
+  </main>
+  <div id="alerta" role="status" aria-live="polite"></div>
+  <div id="erros" role="log" aria-label="Últimos erros"></div>
+  <div id="diagnostico" style="position:fixed;inset:0;z-index:95;background:rgba(2,1,0,.92);padding:8px;overflow:auto;display:none;flex-direction:column;gap:4px">
+    <div class="tit">DIAGNÓSTICO<b class="esp"></b><button class="bt er mini" id="dFechar">FECHAR</button></div>
+    <div id="dLista" style="flex:1;overflow:auto;font-size:10px;color:var(--br)"></div>
+    <div class="lin" style="margin-top:4px"><button class="bt am mini" id="dCopiar">COPIAR TEXTO</button><button class="bt mini" id="dFechar2">FECHAR</button></div>
+  </div>
+  <div id="teclado" aria-label="Teclado holográfico"><div class="kcab"><span id="ktxt"></span><button class="bt mini" id="kmod">◈ ARCO</button><button class="bt mini" id="kfecha">FECHAR</button></div><div id="krows"></div></div>
+  <div id="trava" hidden>
+    <canvas id="tvCv" width="200" height="200"></canvas>
+    <form id="tvForm" autocomplete="off">
+      <b id="tvTit">ACESSO RESTRITO</b>
+      <input id="tvSenha" type="password" inputmode="none" maxlength="128" placeholder="senha" autocomplete="off">
+      <input id="tvSenha2" type="password" inputmode="none" maxlength="128" placeholder="repita a senha" autocomplete="off" hidden>
+      <button class="bt am" type="submit" id="tvOk">ENTRAR</button>
+      <span id="tvMsg" class="dim"></span>
+    </form>
+  </div>
+</div>
+<div id="girar"><b>GIRE O APARELHO</b><span>O J.A.R.V.I.S. SÓ FUNCIONA NO MODO HORIZONTAL</span></div>
+<script src="js/base.js"></script>
+<script src="js/som.js"></script>
+<script src="js/teclado.js"></script>
+<script src="js/voz.js"></script>
+<script src="js/azariel.js"></script>
+<script src="js/fase2-avatar.js"></script>
+<script src="js/holo_logica.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/holo_extra.js"></script>
+<script src="js/holo.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/codigo.js"></script>
+<script src="js/wpp.js"></script>
+<script src="js/ferramentas.js"></script>
+<script src="js/ferramentas_extra.js"></script>
+<script src="js/forja.js"></script>
+<script src="js/biblioteca.js"></script>
+<script src="js/sensores.js"></script>
+<script src="js/cerebro.js"></script>
+<script src="js/sistema.js"></script>
+<script src="js/mc.js"></script>
+<script src="js/mc-skin.js"></script>
+<script src="js/maos.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/video.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/conexoes.js"></script>
+<script src="modulos/azariel-mine.js"></script>
+<script>JV.iniciar()</script>
+</body>
+</html>

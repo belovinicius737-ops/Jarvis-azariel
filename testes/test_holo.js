@@ -1,0 +1,20 @@
+'use strict';
+const L=require('../publico/js/holo_logica.js');let f=0;
+const ok=(c,m)=>{if(!c)f++;console.log((c?'ok   ':'FALHA ')+m)};
+for(let n=0;n<=5;n++)ok(L.contaDedos(L.sintetica({dedos:n}))===n,'contaDedos(mão com '+n+' dedos) = '+n+' (obteve '+L.contaDedos(L.sintetica({dedos:n}))+')');
+const a=[0,.25,.5,.75,1].map(x=>L.abertura(L.sintetica({abre:x})));
+ok(a[0]===0&&a[4]===1&&a.every((v,i)=>i===0||v>=a[i-1]),'abertura cresce de punho (0) a mão aberta (1): '+a.map(v=>v.toFixed(2)).join(' '));
+ok(L.pinca(L.sintetica({abre:1}))>.9,'pinça aberta ≈ 1');
+const w=L.sintetica({abre:1});w[4]={...w[8],x:w[8].x+.005};ok(L.pinca(w)<.1,'polegar encostado no indicador → pinça ≈ 0');
+ok(L.modo([1,1,2,1,2,2,2,3,2])===2&&L.modo([1,2])===2,'modo da janela (empate vence o mais recente)');
+const S=new L.Selecao(['flor','abacate','caveira','carro','reator']);let t=0;
+for(let i=0;i<9;i++)S.passo(1,t+=33);ok(S.obj==='flor','9 quadros com 1 dedo → flor');
+S.passo(2,t+=33);ok(S.obj==='flor','um quadro isolado com 2 dedos NÃO troca (debounce)');
+for(let i=0;i<9;i++)S.passo(2,t+=33);ok(S.obj==='abacate','janela estável com 2 dedos → abacate');
+for(let i=0;i<9;i++)S.passo(0,t+=33);ok(S.obj===null,'punho (0) → nenhum objeto (dissolve)');
+for(let i=0;i<9;i++)S.passo(5,t+=33);ok(S.obj==='reator','5 dedos → quinto objeto');
+ok(S.log.length>=3&&/appear count=/.test(S.log.join()),'log de eventos: '+S.log[S.log.length-1]);
+const e=new L.OneEuro(1.5,.01);let ruido=0,ult=0;for(let i=0;i<200;i++){const v=.5+(Math.random()-.5)*.02;const y=e.filtra(v,1/30);if(i>50)ruido=Math.max(ruido,Math.abs(y-.5))}
+ok(ruido<.008,'One Euro reduz o tremor (±0.01 → ±'+ruido.toFixed(4)+')');
+const q=L.mantemNoQuadro({x:-50,y:999},20,800,400);ok(q.x===20&&q.y===380,'keepInFrame');
+console.log(f?'FALHOU '+f:'TUDO OK');process.exit(f?1:0);
